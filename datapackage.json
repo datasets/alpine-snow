@@ -1,7 +1,7 @@
 {
   "name": "alpine-snow",
   "title": "Snow in the Alps by winter",
-  "description": "Places between 1,000 and 2,000 metres up in the Alps have snow on the ground for 16 fewer days each winter than in the 1970s and 1980s. Snow depth and snow days at 2,059 stations in five countries, to 2019.",
+  "description": "Places between 1,000 and 2,000 metres up in the Alps had snow on the ground for 16 fewer days a winter in 2000 to 2019 than in 1971 to 1990. Snow depth and snow days at 2,059 stations in five countries, to 2019.",
   "keywords": [
     "alps snow",
     "snow depth",
@@ -36,7 +36,7 @@
     {
       "path": "data/snow-by-elevation.csv",
       "name": "snow-by-elevation",
-      "title": "Snow by height and winter, 442 stations with a complete record",
+      "title": "Snow by height and winter, 442 stations with a figure for every winter",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -140,7 +140,7 @@
     {
       "name": "snow-days",
       "title": "Days with snow on the ground each winter",
-      "description": "Average of the same 442 stations in every winter from 1971 to 2019, by height.",
+      "description": "Average of the same 442 stations in every winter from 1971 to 2019, by height. Some values are estimated.",
       "resourceName": "snow-by-elevation",
       "specType": "plot",
       "spec": {
