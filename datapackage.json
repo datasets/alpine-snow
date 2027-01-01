@@ -1,0 +1,173 @@
+{
+  "name": "alpine-snow",
+  "title": "Snow in the Alps by winter",
+  "description": "Places between 1,000 and 2,000 metres up in the Alps have snow on the ground for 16 fewer days each winter than in the 1970s and 1980s. Snow depth and snow days at 2,059 stations in five countries, to 2019.",
+  "keywords": [
+    "alps snow",
+    "snow depth",
+    "snow cover",
+    "ski season",
+    "climate change",
+    "switzerland",
+    "austria"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Matiu and others (2021), Snow cover in the European Alps: Station observations of snow depth and depth of snowfall, v1.3",
+      "path": "https://zenodo.org/records/5109574"
+    },
+    {
+      "title": "Matiu and others (2021), Observed snow depth trends in the European Alps: 1971 to 2019, The Cryosphere 15",
+      "path": "https://tc.copernicus.org/articles/15/1343/2021/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2027-01-01"
+  },
+  "resources": [
+    {
+      "path": "data/snow-by-elevation.csv",
+      "name": "snow-by-elevation",
+      "title": "Snow by height and winter, 442 stations with a complete record",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "elevation",
+          "winter"
+        ],
+        "fields": [
+          {
+            "name": "elevation",
+            "type": "string",
+            "description": "Height band of the stations."
+          },
+          {
+            "name": "winter",
+            "type": "integer",
+            "description": "Year the winter ends in: 1971 is November 1970 to May 1971."
+          },
+          {
+            "name": "stations",
+            "type": "integer",
+            "description": "Stations in the band, the same ones every winter."
+          },
+          {
+            "name": "mean_depth_cm",
+            "type": "number",
+            "description": "Average snow depth from November to May.",
+            "unit": "cm"
+          },
+          {
+            "name": "snow_days",
+            "type": "number",
+            "description": "Days from November to May with at least 1 cm of snow on the ground.",
+            "unit": "days"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/snow-by-station.csv",
+      "name": "snow-by-station",
+      "title": "Snow by station and winter",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "station",
+          "winter"
+        ],
+        "fields": [
+          {
+            "name": "station",
+            "type": "string",
+            "description": "Station name, as in the source."
+          },
+          {
+            "name": "provider",
+            "type": "string",
+            "description": "Weather service, as coded in the source."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "elevation_m",
+            "type": "integer",
+            "description": "Height of the station.",
+            "unit": "m"
+          },
+          {
+            "name": "winter",
+            "type": "integer",
+            "description": "Year the winter ends in: 1971 is November 1970 to May 1971."
+          },
+          {
+            "name": "mean_depth_cm",
+            "type": "number",
+            "description": "Average snow depth from November to May.",
+            "unit": "cm"
+          },
+          {
+            "name": "snow_days",
+            "type": "integer",
+            "description": "Days from November to May with at least 1 cm of snow on the ground.",
+            "unit": "days"
+          },
+          {
+            "name": "share_gap_filled",
+            "type": "number",
+            "description": "Share of the winter's daily values the source estimated from nearby stations, 0 to 1."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "snow-days",
+      "title": "Days with snow on the ground each winter",
+      "description": "Average of the same 442 stations in every winter from 1971 to 2019, by height.",
+      "resourceName": "snow-by-elevation",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 48,
+        "marginRight": 110,
+        "x": {
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            220
+          ],
+          "label": "Days"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "winter",
+            "y": "snow_days",
+            "stroke": "elevation",
+            "sort": "winter"
+          }
+        ]
+      }
+    }
+  ]
+}

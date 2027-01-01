@@ -1,0 +1,1 @@
+Files as published at https://zenodo.org/records/5109574 (version 1.3), downloaded 1 January 2027. France (data_monthly_FR_METEOFRANCE, limited to research and non-commercial use) and Friuli Venezia Giulia (data_monthly_IT_FVG, CC BY-SA) are left out.
